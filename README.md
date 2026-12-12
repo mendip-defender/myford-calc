@@ -7,8 +7,8 @@ Each tool is a tab; more can be added later (see "Adding a tool").
 
 ## Download
 
-The ready-built Windows program is on the [Releases page](../../releases): download
-`MyfordLatheTools.exe` and run it. No installation or Python needed. (Windows SmartScreen may warn
+Newest build: [MyfordLatheTools.exe](https://github.com/mendip-defender/myford-calc/releases/download/latest/MyfordLatheTools.exe)
+(rebuilt automatically on every change to `main`; also on the [Releases page](../../releases)). Download it and run it. No installation or Python needed. (Windows SmartScreen may warn
 about an unsigned program the first time: choose "More info", then "Run anyway".)
 
 ## Tools
@@ -107,7 +107,8 @@ Double-click `build.bat` (or run it in a Command Prompt). It creates a virtual e
 PyInstaller, runs the tests and builds `dist\MyfordLatheTools.exe`, a single file you can copy anywhere.
 
 GitHub Actions (`.github/workflows/build-windows.yml`) runs the tests and builds the exe on every
-push; the exe is attached to the workflow run. Publishing a GitHub release (Releases > Draft a new
+push; the exe is attached to the workflow run, and each push to `main` replaces the "Latest build"
+release (tag `latest`) with the new exe. Publishing a GitHub release (Releases > Draft a new
 release, tag e.g. `v0.5.0`) builds the exe again and attaches it to that release.
 
 ## Tests

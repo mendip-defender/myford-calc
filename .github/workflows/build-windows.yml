@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Only one run at a time updates the rolling "latest" release.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: windows-latest
@@ -26,7 +31,25 @@ jobs:
         with:
           name: MyfordLatheTools-exe
           path: dist/MyfordLatheTools.exe
-      - name: Attach exe to the release
+
+      # Every push to main replaces the "latest" release with the new exe, so this link
+      # always gives the newest build:
+      # https://github.com/<owner>/<repo>/releases/download/latest/MyfordLatheTools.exe
+      - name: Update the rolling "latest" release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes || true
+          gh release create latest dist/MyfordLatheTools.exe \
+            --target "$GITHUB_SHA" \
+            --title "Latest build" \
+            --notes "Built automatically from the newest commit on main (${GITHUB_SHA::7}). Download MyfordLatheTools.exe below." \
+            --latest
+
+      # Publishing a versioned release (e.g. v0.5.0) builds again and attaches the exe to it.
+      - name: Attach exe to the published release
         if: github.event_name == 'release'
         shell: bash
         env:
