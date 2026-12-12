@@ -107,8 +107,8 @@ Double-click `build.bat` (or run it in a Command Prompt). It creates a virtual e
 PyInstaller, runs the tests and builds `dist\MyfordLatheTools.exe`, a single file you can copy anywhere.
 
 GitHub Actions (`.github/workflows/build-windows.yml`) runs the tests and builds the exe on every
-push; the exe is attached to the workflow run. Pushing a tag such as `v0.5.0` also publishes a
-release with the exe attached.
+push; the exe is attached to the workflow run. Publishing a GitHub release (Releases > Draft a new
+release, tag e.g. `v0.5.0`) builds the exe again and attaches it to that release.
 
 ## Tests
 
