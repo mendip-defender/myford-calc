@@ -70,6 +70,19 @@ about an unsigned program the first time: choose "More info", then "Run anyway".
   M = E + W(1 + 1/sin a) - (P/2) cot a, shows how far you are from the target (basic pitch diameter
   unless you type your own), and how much more depth to take. No rake or compression correction.
 
+### Tapping & centre drills
+* Tapping drill tables for every thread series above: the standard metric drill, how much thread it
+  leaves, the nearest number, letter or fraction drill, and a larger drill (60% thread or more) for
+  tough materials.
+* Drill sizes are transcribed from published charts, listed in `myford_tools/core/drills.py`. ME drills
+  are chosen for about 75 to 85% thread, because published figures for some 40 TPI sizes leave over 90%.
+* Click a thread, or type any drill size (`6.8`, `1/4`, `No. 21`, `F`), to see which centre drill starts
+  the hole, in BS 328 (BS1 to BS7) or metric DIN 333 sizes, and how wide to cut the cone.
+* There is no standard for matching centre drills to twist drills. The app picks the smallest one whose
+  pilot hole takes the web at the drill's tip, taken as 1/5 of the drill diameter.
+
+![Tapping and centre drills](screenshots/tapping-centre-drills.png)
+
 ## Where the Super 7 figures come from
 
 Myford do not publish pulley diameters, so the built-in Super 7 profile is fitted to the Myford
