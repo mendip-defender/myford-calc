@@ -4,5 +4,6 @@ from .spindle_speed import SpindleSpeedTool
 from .screwcutting import ScrewcuttingTool
 from .chuck_offset import ChuckOffsetTool
 from .thread_wires import ThreadWiresTool
+from .drills import DrillsTool
 
-TOOLS = [SpindleSpeedTool, ScrewcuttingTool, ChuckOffsetTool, ThreadWiresTool]
+TOOLS = [SpindleSpeedTool, ScrewcuttingTool, ChuckOffsetTool, ThreadWiresTool, DrillsTool]
