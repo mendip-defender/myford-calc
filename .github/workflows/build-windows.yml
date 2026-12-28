@@ -26,6 +26,12 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m unittest discover -s tests -v
+      # The app's update check compares this commit with the one on the "latest" release.
+      - name: Stamp the commit into the exe
+        shell: bash
+        env:
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: echo "COMMIT = \"$COMMIT\"" > myford_tools/build_info.py
       - run: pyinstaller --noconfirm --clean MyfordLatheTools.spec
       - uses: actions/upload-artifact@v7
         with:

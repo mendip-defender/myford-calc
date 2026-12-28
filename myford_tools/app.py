@@ -7,8 +7,10 @@ from tkinter import messagebox, ttk
 from typing import Callable
 
 from . import APP_NAME, __version__
+from .build_info import COMMIT
 from .core.machine import Machine
 from .core.profiles import ProfileStore, SOURCES
+from .ui.update_dialog import UpdateDialog
 
 
 class AppContext:
@@ -78,10 +80,12 @@ def main() -> None:
 
     menubar = tk.Menu(root)
     helpmenu = tk.Menu(menubar, tearoff=False)
+    helpmenu.add_command(label="Check for updates...", command=lambda: UpdateDialog(root))
     helpmenu.add_command(label="Data sources", command=lambda: messagebox.showinfo(
         "Data sources", "\n\n".join(SOURCES) + "\n\nSee README.md for how ratios were derived."))
     helpmenu.add_command(label="About", command=lambda: messagebox.showinfo(
-        "About", f"{APP_NAME} {__version__}\nWorkshop calculators for Myford lathes.\n\n"
+        "About", f"{APP_NAME} {__version__}\nBuild: {COMMIT[:7] or 'from source'}\n\n"
+        "Workshop calculators for Myford lathes.\n\n"
         "Always check a setting on the machine before cutting."))
     menubar.add_cascade(label="Help", menu=helpmenu)
     root.config(menu=menubar)

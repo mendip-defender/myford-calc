@@ -11,6 +11,13 @@ Newest build: [MyfordLatheTools.exe](https://github.com/mendip-defender/myford-c
 (rebuilt automatically on every change to `main`; also on the [Releases page](../../releases)). Download it and run it. No installation or Python needed. (Windows SmartScreen may warn
 about an unsigned program the first time: choose "More info", then "Run anyway".)
 
+### Updating
+
+**Help > Check for updates** compares your copy with the newest build on GitHub, lists what has
+changed and offers the download. Replace your old .exe with the new one; saved machines and settings
+are kept. The app only contacts GitHub when you choose this. Copies built with `build.bat` do not
+know which commit they came from, so they show the date of the newest build instead.
+
 ## Tools
 
 ### Spindle speeds
